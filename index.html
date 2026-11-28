@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#080d16">
+  <meta name="description" content="Shadow Strike - premium 2D stickman action shooter">
+  <title>SHADOW STRIKE</title>
+</head>
+<body>
+  <div id="app">
+    <div id="menu" class="screen active">
+      <div class="menu-grid"></div>
+      <header class="topbar">
+        <div class="brand">
+          <img src="/assets/shadow-strike-logo.svg" alt="Shadow Strike logo">
+          <div><strong>SHADOW<span>STRIKE</span></strong><small>TACTICAL ARCADE DIVISION</small></div>
+        </div>
+        <div class="top-status"><span class="online-dot"></span> SYSTEM ONLINE <button id="openSettings" class="gear">⚙</button></div>
+      </header>
+      <main class="hero">
+        <div class="kicker"><span></span> OPERATION: NIGHTFALL / 01</div>
+        <h1>MOVE IN<br><em>SILENCE.</em></h1>
+        <p class="hero-copy">The arena is hostile. Your next move is everything.</p>
+        <div class="menu-buttons">
+          <button id="survivalBtn" class="btn-primary"><span>▶</span> SURVIVAL MODE</button>
+          <button id="missionsBtn" class="btn-secondary">MISSION OPS <span>↗</span></button>
+        </div>
+        <div class="menu-stats">
+          <div><b>01</b><span>PRECISION COMBAT</span></div>
+          <div><b>02</b><span>ADAPTIVE ENEMIES</span></div>
+          <div><b>03</b><span>ENDLESS OPERATIONS</span></div>
+        </div>
+      </main>
+      <div class="menu-character" aria-hidden="true">
+        <div class="scanline"></div><div class="stickman-art"><i class="head"></i><i class="body"></i><i class="arm"></i><i class="gun"></i><i class="leg left"></i><i class="leg right"></i></div>
+        <div class="character-label">FIELD OPERATIVE <b> // SS-01</b></div>
+      </div>
+      <footer><span>SHADOW STRIKE <b>v1.0.0</b></span><span>2D TACTICAL ACTION · ANDROID EDITION</span></footer>
+    </div>
+
+    <div id="gameScreen" class="screen">
+      <div id="gameMount"></div>
+      <div class="hud">
+        <div class="hud-top">
+          <div class="hud-brand"><img src="/assets/shadow-strike-logo.svg"><span>SHADOW STRIKE</span></div>
+          <div class="hud-wave"><small id="modeText">SURVIVAL</small><b id="waveText">WAVE 01</b></div>
+          <button id="pauseBtn" class="pause-btn">Ⅱ</button>
+        </div>
+        <div class="hud-left">
+          <div class="hud-label">VITALS <b id="healthValue">100%</b></div>
+          <div class="health-track"><span id="healthFill"></span></div>
+          <div class="hud-label credits">CREDITS <b id="creditsValue">0000</b></div>
+        </div>
+        <div class="hud-right">
+          <div class="ammo-number" id="ammoValue">12 <small>/ 48</small></div>
+          <div class="weapon-label">SIDEARM // MK-I</div>
+          <button id="reloadBtn" class="reload-btn">RELOAD ↻</button>
+        </div>
+        <div class="objective" id="objectiveText">ELIMINATE HOSTILES</div>
+        <div class="touch-controls">
+          <div class="move-controls"><button data-hold="left">◀</button><button data-hold="right">▶</button></div>
+          <div class="action-controls"><button data-action="jump">JUMP</button><button data-action="fire" class="fire-btn">FIRE</button></div>
+        </div>
+      </div>
+      <div id="pauseOverlay" class="overlay">
+        <div class="dialog"><div class="kicker">TACTICAL PAUSE</div><h2>MISSION<br><em>ON HOLD</em></h2><button id="resumeBtn" class="btn-primary">RESUME OPERATION</button><button id="exitBtn" class="btn-secondary">RETURN TO BASE</button></div>
+      </div>
+      <div id="resultOverlay" class="overlay">
+        <div class="dialog"><div class="kicker" id="resultKicker">MISSION REPORT</div><h2 id="resultHeading">SECTOR<br><em>CLEARED</em></h2><p id="resultMessage">Operator, good work.</p><button id="againBtn" class="btn-primary">DEPLOY AGAIN</button><button id="homeBtn" class="btn-secondary">MAIN MENU</button></div>
+      </div>
+    </div>
+
+    <div id="settingsOverlay" class="overlay settings-overlay">
+      <div class="dialog settings-dialog"><button id="closeSettings" class="close">✕</button><div class="kicker">SYSTEM CONFIGURATION</div><h2>SETTINGS</h2>
+        <label>MASTER VOLUME <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.55"></label>
+        <label>SCREEN SHAKE <select id="shakeSelect"><option value="1">ON</option><option value="0">OFF</option></select></label>
+        <p class="small-note">Audio starts after your first interaction. Settings are stored on this device.</p>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

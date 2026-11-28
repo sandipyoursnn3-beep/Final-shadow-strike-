@@ -1,0 +1,6 @@
+{
+  "appId": "com.shadowstrike.game",
+  "appName": "SHADOW STRIKE",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
